@@ -15,6 +15,7 @@
   <modules>
     <module>services-transport-jackson</module>
     <module>services-transport-rsocket</module>
+    <module>services-transport-aeron</module>
   </modules>
 
 </project>

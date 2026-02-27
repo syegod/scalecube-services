@@ -73,25 +73,27 @@ public class AeronClientChannel implements ClientChannel {
 
   @Override
   public Flux<ServiceMessage> requestStream(ServiceMessage message, Type responseType) {
-    return Flux.from(new Publisher<ServiceMessage>() {
-      @Override
-      public void subscribe(Subscriber<? super ServiceMessage> subscriber) {
-        subscriber.onSubscribe(new org.reactivestreams.Subscription() {
-
-          private final AtomicLong requestCount = new AtomicLong();
-
+    return Flux.from(
+        new Publisher<ServiceMessage>() {
           @Override
-          public void request(long n) {
-            requestCount.addAndGet(n);
-          }
+          public void subscribe(Subscriber<? super ServiceMessage> subscriber) {
+            subscriber.onSubscribe(
+                new org.reactivestreams.Subscription() {
 
-          @Override
-          public void cancel() {
-            //TODO: implement
+                  private final AtomicLong requestCount = new AtomicLong();
+
+                  @Override
+                  public void request(long n) {
+                    requestCount.addAndGet(n);
+                  }
+
+                  @Override
+                  public void cancel() {
+                    // TODO: implement
+                  }
+                });
           }
         });
-      }
-    });
   }
 
   @Override
